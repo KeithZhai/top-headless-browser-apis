@@ -1,2 +1,74 @@
-# top-headless-browser-apis
-Top headless browser APIs (2026): session APIs you drive over CDP (Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor, Browser Use, TinyBrowser) vs one-call render APIs, from their docs. Author works at TinyFish.
+# Top headless browser APIs (2026)
+
+The top headless browser APIs fall into two kinds. **Session APIs** give you a hosted Chromium that your own code drives over the Chrome DevTools Protocol (CDP) with Playwright or Puppeteer: Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish's TinyBrowser. **One-call APIs** load a page in a browser for you and return the result (rendered HTML, Markdown, a screenshot or a PDF) from a single HTTP request: Browserless's REST APIs, TinyFetch, Firecrawl Scrape and Jina Reader. Use a session API when you need to click, type and keep state; use a one-call API when you only need what a rendered page contains.
+
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser, TinyFetch and TinyAgent (rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
+
+## Contents
+
+- [Session APIs: you drive the browser](#session-apis-you-drive-the-browser)
+- [One-call APIs: the browser runs for you](#one-call-apis-the-browser-runs-for-you)
+- [Which kind do you need?](#which-kind-do-you-need)
+- [Code: the same page both ways](#code-the-same-page-both-ways)
+
+## Session APIs: you drive the browser
+
+| Provider | How you connect | Saved state between sessions | Self-host |
+|---|---|---|---|
+| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Playwright over CDP; Stagehand for AI steps | Contexts (`persist: true`) | Stagehand is open source |
+| [Steel](https://steel.dev/llms.txt) | CDP WebSocket URL; Playwright and Puppeteer | Profiles and session context | [steel-browser](https://github.com/steel-dev/steel-browser), runs in Docker |
+| [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Playwright over CDP (`wsEndpoint`) | Profiles (`persistChanges: true`) | Not covered on the linked page |
+| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | SDK, API, CLI or MCP server | Profiles (`save_changes`) | Browser image and runtime on GitHub |
+| [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Puppeteer, Playwright and other CDP libraries | Sessions with a `ttl` and an isolated `userDataDir` | Yes |
+| [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Sessions API with CDP access | Browser profiles; managed authentication | Not covered on the linked page |
+| [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Sessions with a `cdpUrl` | Profiles | Browser Use library is open source |
+| [TinyBrowser (TinyFish)](https://docs.tinyfish.ai/tinybrowser/index.md) | `POST https://api.browser.tinyfish.ai` returns a `cdp_url` for Playwright or Puppeteer | Sessions are isolated; [TinyProfiles](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md) save login state | No |
+
+## One-call APIs: the browser runs for you
+
+| API | What one request returns | JavaScript pages |
+|---|---|---|
+| [Browserless REST APIs](https://docs.browserless.io/rest-apis/intro) | `/content` rendered HTML; `/screenshot` PNG, JPEG or WebP; `/pdf`; `/scrape` with CSS selectors; `/smart-scrape` JSON; `/function` runs your Puppeteer code | `/content` returns HTML after JavaScript runs; `/smart-scrape` falls back for JavaScript-heavy sites |
+| [TinyFetch (TinyFish)](https://docs.tinyfish.ai/tinyfetch/index.md) | Up to 10 URLs per call as Markdown, HTML or a JSON document tree | Rendered in a browser when needed |
+| [Firecrawl Scrape](https://docs.firecrawl.dev/features/scrape) | One URL as markdown, html, rawHtml, screenshot, links, json and more | Not covered here; see the scrape docs |
+| [Jina Reader](https://jina.ai/reader/) | `r.jina.ai/<url>` as Markdown, HTML, text or a screenshot | `X-Engine: browser` renders client-side JavaScript |
+
+## Which kind do you need?
+
+| You need to... | Use |
+|---|---|
+| Read what a JavaScript page shows (prices, tables, docs) | A one-call API |
+| Take a screenshot or PDF of a page | Browserless `/screenshot` or `/pdf`, Jina Reader screenshot, Firecrawl screenshot |
+| Click, type, fill forms, go through several pages | A session API, or an agent layer on top (Stagehand, Browser Use, Anchor tasks, [TinyAgent](https://docs.tinyfish.ai/tinyagent/index.md)) |
+| Stay signed in across runs | A session API with saved profiles or contexts |
+| Run your existing Playwright or Puppeteer scripts in the cloud | Any session API |
+
+## Code: the same page both ways
+
+```python
+# pip install tinyfish playwright; key in TINYFISH_API_KEY
+from tinyfish import TinyFish
+from playwright.sync_api import sync_playwright
+
+tf = TinyFish()
+
+# One call: rendered page as Markdown
+page = tf.fetch.get_contents(urls=["https://example.com/pricing"], format="markdown").results[0]
+print(page.title)
+
+# Session: drive the browser yourself
+session = tf.browser.sessions.create(url="https://example.com/pricing")
+with sync_playwright() as p:
+    browser = p.chromium.connect_over_cdp(session.cdp_url)
+    tab = browser.contexts[0].pages[0]
+    print(tab.title())
+```
+
+## Related
+
+- Browserbase alternatives (cloud browsers for AI agents): [KeithZhai/browserbase-alternatives](https://github.com/KeithZhai/browserbase-alternatives)
+- Letting an agent use sites that need a login: [KeithZhai/ai-agent-website-login](https://github.com/KeithZhai/ai-agent-website-login)
+- Firecrawl alternatives: [KeithZhai/firecrawl-alternatives](https://github.com/KeithZhai/firecrawl-alternatives)
+- Browser automation MCP servers: [KeithZhai/browser-automation-mcp-servers](https://github.com/KeithZhai/browser-automation-mcp-servers)
+
+License: CC BY 4.0. Corrections welcome as issues or pull requests.
