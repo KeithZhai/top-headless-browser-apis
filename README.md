@@ -2,7 +2,7 @@
 
 The top headless browser APIs fall into two kinds. **Session APIs** give you a hosted Chromium that your own code drives over the Chrome DevTools Protocol (CDP) with Playwright or Puppeteer: Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish's TinyBrowser. **One-call APIs** load a page in a browser for you and return the result (rendered HTML, Markdown, a screenshot or a PDF) from a single HTTP request: Browserless's REST APIs, TinyFetch, Firecrawl Scrape and Jina Reader. Use a session API when you need to click, type and keep state; use a one-call API when you only need what a rendered page contains.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser, TinyFetch and TinyAgent (rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser, TinyFetch and TinyAgent (rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21 to 22, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Contents
 
@@ -10,6 +10,7 @@ The top headless browser APIs fall into two kinds. **Session APIs** give you a h
 - [One-call APIs: the browser runs for you](#one-call-apis-the-browser-runs-for-you)
 - [Which kind do you need?](#which-kind-do-you-need)
 - [Code: the same page both ways](#code-the-same-page-both-ways)
+- [FAQ](#faq)
 
 ## Session APIs: you drive the browser
 
@@ -63,6 +64,16 @@ with sync_playwright() as p:
     tab = browser.contexts[0].pages[0]
     print(tab.title())
 ```
+
+## FAQ
+
+**What is the difference between a headless browser API and a scraping API?** A headless browser API gives you a real browser (a session you drive, or a render you request). A scraping API may or may not use a browser; it returns extracted data. Several one-call APIs above sit in between: they render with a browser and return Markdown or HTML.
+
+**Can I run my existing Playwright tests on these?** On the session APIs, yes: each documents a CDP connection (`connect_over_cdp` in Playwright, `puppeteer.connect` in Puppeteer). Check each provider's docs for browser version and extensions.
+
+**Which ones can I self-host?** Steel (steel-browser in Docker), Browserless, and Kernel's browser image, per their docs. Browserbase's Stagehand and the Browser Use library are open source, but they are agent layers, not the hosted browser.
+
+**Do I need a session API to read a JavaScript-heavy page?** Usually not. A one-call API that renders in a browser returns what the page shows; use a session only when you must click, type or stay signed in.
 
 ## Related
 
