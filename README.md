@@ -2,7 +2,7 @@
 
 The top headless browser APIs fall into two kinds. **Session APIs** give you a hosted Chromium that your own code drives over the Chrome DevTools Protocol (CDP) with Playwright or Puppeteer: Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish's TinyBrowser. **One-call APIs** load a page in a browser for you and return the result (rendered HTML, Markdown, a screenshot or a PDF) from a single HTTP request: Browserless's REST APIs, TinyFetch, Firecrawl Scrape and Jina Reader. Use a session API when you need to click, type and keep state; use a one-call API when you only need what a rendered page contains.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser, TinyFetch and TinyAgent (rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21 to 22, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser, TinyFetch and TinyAgent (rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21 to 22, 2026; Browserbase, Hyperbrowser, Kernel and Browserless rows re-read Dec 22. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Contents
 
@@ -18,9 +18,9 @@ The top headless browser APIs fall into two kinds. **Session APIs** give you a h
 |---|---|---|---|
 | [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Playwright over CDP; Stagehand for AI steps | Contexts (`persist: true`) | Stagehand is open source |
 | [Steel](https://steel.dev/llms.txt) | CDP WebSocket URL; Playwright and Puppeteer | Profiles and session context | [steel-browser](https://github.com/steel-dev/steel-browser), runs in Docker |
-| [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Playwright over CDP (`wsEndpoint`) | Profiles (`persistChanges: true`) | Not covered on the linked page |
+| [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Playwright over CDP (`wsEndpoint`) | Profiles (`persistChanges: true`; `persist_changes` in Python; works on the default context) | Not covered on the linked page |
 | [Kernel](https://www.kernel.sh/docs/browsers/profiles) | SDK, API, CLI or MCP server | Profiles (`save_changes`) | Browser image and runtime on GitHub |
-| [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Puppeteer, Playwright and other CDP libraries | Sessions with a `ttl` and an isolated `userDataDir` | Yes |
+| [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Puppeteer, Playwright and other CDP libraries | Sessions with a required `ttl` (ms) and an isolated `userDataDir`; `processKeepAlive` keeps the browser up after disconnect (Puppeteer only, per the docs) | Yes |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Sessions API with CDP access | Browser profiles; managed authentication | Not covered on the linked page |
 | [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Sessions with a `cdpUrl` | Profiles | Browser Use library is open source |
 | [TinyBrowser (TinyFish)](https://docs.tinyfish.ai/tinybrowser/index.md) | `POST https://api.browser.tinyfish.ai` returns a `cdp_url` for Playwright or Puppeteer | Sessions are isolated; [TinyProfiles](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md) save login state | No |
