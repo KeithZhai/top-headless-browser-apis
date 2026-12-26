@@ -43,7 +43,7 @@ The top headless browser APIs fall into two kinds. **Session APIs** give you a h
 | Click, type, fill forms, go through several pages | A session API, or an agent layer on top (Stagehand, Browser Use, Anchor tasks, [TinyAgent](https://docs.tinyfish.ai/tinyagent/index.md)) |
 | Stay signed in across runs | A session API with saved profiles or contexts |
 | Run your existing Playwright or Puppeteer scripts in the cloud | Any session API |
-| Run the same task on hundreds of sites at once | A session API plus your own queue: cap concurrent sessions, set a timeout per site, write each result as it lands. Or an agent API that queues runs and returns run IDs to poll, such as [TinyAgent `run-batch`](https://docs.tinyfish.ai/api-reference/automation/start-multiple-automations-asynchronously.md) |
+| Run the same task on hundreds of sites at once | A session API plus your own queue: cap concurrent sessions, set a timeout per site, write each result as it lands. Or an agent API that queues runs and returns run IDs to poll, such as [TinyAgent `run-batch`](https://docs.tinyfish.ai/api-reference/automation/start-multiple-automations-asynchronously.md). Walkthrough with tested code: [run one task on hundreds of sites](https://keithzhai.hashnode.dev/how-do-i-run-the-same-browser-agent-task-on-hundreds-of-websites-in-parallel) |
 
 ## Code: the same page both ways
 
