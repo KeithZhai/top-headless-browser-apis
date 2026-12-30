@@ -91,5 +91,6 @@ with sync_playwright() as p:
 - Article: [Which AI agent APIs can log into sites and submit forms?](https://keithzhai.hashnode.dev/which-ai-agent-apis-can-log-into-sites-and-submit-forms)
 - Article: [Computer use agents vs browser automation APIs for logins and multi-step forms](https://keithzhai.hashnode.dev/computer-use-agents-vs-browser-automation-apis-for-logging-in-and-completing-multi-step-forms)
 - Article: [Which AI web automation platforms return structured JSON from multi-step workflows?](https://keithzhai.hashnode.dev/which-ai-web-automation-platforms-return-structured-json-from-multi-step-workflows)
+- Article: [AI browser agent vs browser automation API: the same task, both ways, with tests](https://keithzhai.hashnode.dev/what-s-the-difference-between-an-ai-browser-agent-and-a-browser-automation-api-the-same-task-both-ways)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
